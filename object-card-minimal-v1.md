@@ -30,10 +30,7 @@ Padding 16/24, Show Secondary, Show Additional, Secondary Content и Additional 
 31 техническая сборка: 4 core compositions, 4 Header, 5 Primary, 4 Secondary, 5 Additional, 7 Metric, 2 Padding. Chart и смешанный Secondary — перспективные сборки, не обязательные варианты. Compact Card Group — отдельный паттерн, не включён в исходный HTML.
 
 ## Источники
-- [Согласованная архитектура и история](https://github.com/hoseantonio85-art/product-hub/blob/main/notes/ui-kit-design-system.md)
-- [Исходный конфигуратор](object-card-minimal-v1.html)
-- [Декабрьские правила карточек](https://github.com/hoseantonio85-art/ui-kit-ai-ready/blob/documentation/descriptions/design-system/patterns/entity-cards.md)
-- [Выбор смысловой группы](https://github.com/hoseantonio85-art/ui-kit-ai-ready/blob/documentation/descriptions/design-system/patterns/content-groups.md)
+- [Галерея и конфигуратор](object-card-minimal-v1.html)
 
 ## Статус
 Концептуальная архитектура согласована 4 декабря; HTML сохранён 7 декабря. Публикация эталона не означает утверждение production API, токенов или завершение проверки NORM/ORM. Не включать закрытые скриншоты, данные и код.
