@@ -11,7 +11,7 @@ const q=s=>document.querySelector(s),aside=q('aside'),frame=q('iframe'),page=q('
 function menu(on){aside.classList.toggle('open',on);q('button').setAttribute('aria-expanded',on)}
 q('button').onclick=()=>menu(!aside.classList.contains('open'));
 q('nav').onclick=e=>{if(e.target.closest('a'))menu(false)};
-const galleries=new Map([['ObjectCard','object-card-minimal-v1.html'],['AccordionPanel','accordion-panel-v1.html']]);
+const galleries=new Map([['ObjectCard','object-card-minimal-v1.html?v=ff11cfe'],['AccordionPanel','accordion-panel-v1.html?v=ff11cfe']]);
 function nav(){
  const term=q('input').value.trim().toLowerCase();let html='';
  for(const group of ['Компоненты','Паттерны','Составные блоки','Принципы и сборка']){
