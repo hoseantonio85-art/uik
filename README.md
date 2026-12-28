@@ -29,9 +29,9 @@ UIK помогает AI-агентам выбирать и применять к
 
 ## Опубликованные материалы
 
-- [AccordionPanel — галерея](https://hoseantonio85-art.github.io/uik/?v=sections-1#AccordionPanel) · [спецификация](accordion-panel-v1.md). Новый AccordionPanel сохраняется отдельно от существующего Accordion.
-- [Object Card — галерея](https://hoseantonio85-art.github.io/uik/?v=sections-1#ObjectCard) · [спецификация](object-card-minimal-v1.md).
-- [Справочник с поиском](https://hoseantonio85-art.github.io/uik/?v=sections-1) включает 47 описаний компонентов и 25 выдержек по композициям, применению и паттернам.
+- [AccordionPanel — галерея](https://hoseantonio85-art.github.io/uik/?v=sections-2#AccordionPanel) · [спецификация](accordion-panel-v1.md). Новый AccordionPanel сохраняется отдельно от существующего Accordion.
+- [Object Card — галерея](https://hoseantonio85-art.github.io/uik/?v=sections-2#ObjectCard) · [спецификация](object-card-minimal-v1.md).
+- [Справочник с поиском](https://hoseantonio85-art.github.io/uik/?v=sections-2) включает 47 описаний компонентов и 25 выдержек по композициям, применению и паттернам.
 
 ## Развитие
 

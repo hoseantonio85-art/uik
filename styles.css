@@ -83,3 +83,7 @@ iframe{flex:1;min-height:0;min-width:0;width:100%;border:0}
 @media(min-width:1450px){body{grid-template-columns:298px minmax(0,1fr)}}
 @media(max-width:820px){body{grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr)}#sidebar{padding:11px 14px;max-height:68dvh;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0 2px}.brand strong{font-size:23px}.brand span{font-size:10px}.menu-toggle{display:inline-flex;gap:9px;align-items:center}#sidebar:not(.open) #navigation,#sidebar:not(.open) .side-footer{display:none}#navigation{margin-top:14px}.content{padding:25px 20px 48px;min-width:0}.breadcrumb{margin-bottom:13px}.group{margin-top:24px}#gallery-bar{padding:8px 14px}.gallery-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Keep the six primary destinations visible while browsing a long section. */
+@media(min-width:821px){#sidebar{overflow:hidden}#navigation{display:flex;flex-direction:column;min-height:0}#nav{display:flex;flex-direction:column;flex:1;min-height:0}.nav-sections,.search-wrap,.brand,.side-footer{flex-shrink:0}.nav-entries{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;padding-right:2px}.side-footer{margin-top:12px}}
+.nav-sections{display:grid;gap:3px}.nav-entries{margin-top:13px;border-top:1px solid var(--line);padding-top:7px}.nav-entries .nav-item{padding-left:12px}.nav-entries .muted{margin:8px 10px}.nav-group{margin-top:14px}

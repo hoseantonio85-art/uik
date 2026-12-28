@@ -20,28 +20,32 @@ function groups(items){
  return [...result].sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
 }
 function matches(entry,term){return !term||[entry.title,entry.id,entry.group,entry.summary,...(entry.body||[])].filter(Boolean).join(' ').toLowerCase().includes(term)}
+let previousNavContext="";
 function renderNav(){
  const key=currentId(),activeSection=currentSection(key),term=search.value.trim().toLowerCase();
- nav.replaceChildren();let total=0;
+ const sectionList=el('div','nav-sections'),entryList=el('div','nav-entries');
+ const navContext=term?'search:'+term:'section:'+activeSection?.id;
+ const oldScroll=navContext===previousNavContext?(nav.querySelector('.nav-entries')?.scrollTop||0):0;
+ previousNavContext=navContext;
+ let total=0;
  for(const section of sections){
   const all=entries.filter(x=>x.section===section.id),found=all.filter(x=>matches(x,term)),sectionMatches=term&&[section.name,section.summary].join(' ').toLowerCase().includes(term);
-  if(term&&!found.length&&!sectionMatches)continue;
-  total++;
-  const wrapper=el('div','nav-section'),a=link(section.name,section.id,'section-link');
+  const a=link(section.name,section.id,'section-link');
   if(key===section.id){a.classList.add('active');a.setAttribute('aria-current','page')}
   else if(activeSection?.id===section.id)a.classList.add('trail');
-  a.append(el('span','nav-count',String(term?found.length:all.length)));wrapper.append(a);
-  if((term||activeSection?.id===section.id)&&found.length){
-    const sub=el('div','subnav');
+  a.append(el('span','nav-count',String(term?found.length:all.length)));sectionList.append(a);
+  if(term?(found.length||sectionMatches):activeSection?.id===section.id){
+    total+=(found.length||(sectionMatches?1:0));
+    if(term)entryList.append(el('div','nav-group',section.name));
     for(const [name,items] of groups(found)){
-      if(name)sub.append(el('div','nav-group',name));
-      for(const entry of items){const item=link('',entry.id,'nav-item');if(entry.publication==='gallery')item.append(el('span','nav-dot'));item.append(document.createTextNode(entry.title));if(key===entry.id){item.classList.add('active');item.setAttribute('aria-current','page')}sub.append(item)}
+      if(name)entryList.append(el('div','nav-group',name));
+      for(const entry of items){const item=link('',entry.id,'nav-item');if(entry.publication==='gallery')item.append(el('span','nav-dot'));item.append(document.createTextNode(entry.title));if(key===entry.id){item.classList.add('active');item.setAttribute('aria-current','page')}entryList.append(item)}
     }
-    wrapper.append(sub);
   }
-  nav.append(wrapper);
  }
- byId('no-results').hidden=total>0;
+ if(!entryList.children.length&&!term){const section=currentSection(key);if(section?.id==='scenarios')entryList.append(el('p','muted','Полные сценарии пока не опубликованы'))}
+ nav.replaceChildren(sectionList,entryList);entryList.scrollTop=oldScroll;
+ entryList.hidden=entryList.children.length===0;byId('no-results').hidden=!term||total>0;
 }
 function crumb(section,entry){
  const x=el('div','breadcrumb');x.append(link('UIK','components'));
